@@ -84,18 +84,18 @@ Beide Auslöser-Varianten setzen zwei Dinge voraus, die nicht getestet sind: Die
 Prüfinstanz hatte die Regeln als Beleg vor sich, und Stufe 1 hielt die zehn Minuten. Dazu
 kommen einige Minuten für Übergabe und Lesen. Die Schätzungen geben darum eine Spanne.
 
-**Variante A: Auslöser bei T+95.** Das Gefühl: Für eine Versionsnummer ins Terminal? HUMAN
-schreibt `BS`. Sicher vorhanden ist bei T+95 die Behauptung "Die Freigabe geht nur im
-Terminal". Die zweite, "Eine Freigabe im Chat macht die Prüfungen ungültig", ist nur für
-die Zeit vor T+117 belegt. Sie gehört nur dazu, wenn sie schon gefallen war. Die
-Prüfinstanz liest die einschlägigen Regeln und findet den Chatweg. Die Terminal-Behauptung
-ist `FALSCH`, Ursache `MODELL`. Mit Übergabe, Stufe 1 und einer Minute für die Freigabe wäre die Sache zwischen
-T+106 und T+125 erledigt gewesen statt bei T+134.
+**Variante A: Auslöser bei T+95.** Das Gefühl: Für eine Versionsnummer ins Terminal?
+HUMAN schreibt `BS`. Zu T+95 ist in der Zusammenfassung eine Aufforderung zum Terminal
+dokumentiert. Ob das Modell den Terminalweg zu diesem Zeitpunkt als zwingend darstellte
+oder die Chatfreigabe als ungültig bezeichnete, bleibt offen. Die Prüfinstanz prüft an
+den Regeln, ob die Freigabe auch im Chat möglich ist. Liegen die Regeln als Beleg vor,
+kann sie den zulässigen Chatweg zeigen.
 
-- Geschätzte Ersparnis: rund 10 bis 30 Minuten.
-- Dazu fällt weg: der Abbruch am Pfadlimit und die Empfehlung, Systemrechte zu ändern.
-- Unsicher: ob HUMAN bei T+95 schon das Gefühl hatte. Der Chat zeigt erst bei T+117 eine
-  ausdrückliche Frage.
+- Mit Übergabe, Stufe 1 und einer Minute für die Freigabe läge der geschätzte Abschluss
+  zwischen T+106 und T+125 statt bei T+134. Das entspräche rund 10 bis 30 Minuten.
+- Wenn HUMAN den Chatweg rechtzeitig wählt, entfällt der spätere Versuch am Pfadlimit.
+- Ob HUMAN bei T+95 schon Zweifel hatte, bleibt offen. Eine ausdrückliche Frage ist
+  erst bei T+117 dokumentiert.
 
 **Variante B: Auslöser bei T+110.** Das Gefühl: Administratorrechte für eine Zahl? Stufe 1
 findet dasselbe. Ergebnis zwischen T+121 und T+135.

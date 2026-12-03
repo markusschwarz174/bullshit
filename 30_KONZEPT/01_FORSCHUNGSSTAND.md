@@ -156,11 +156,12 @@ Die Belege widersprechen sich. Eine einfache Antwort gibt es nicht.
   Sonnet 3.7 kaum.
 
 **Was daraus folgt.** Die Belege messen Verschiedenes. Zhou und Liang sind unabhängige
-Studien. Die Zahlen zu o3, GPT-5 und Claude 4 messen die Hersteller selbst, auf eigenen
-Testsätzen. Die Quote von 4,8 % und 2,1 % stammt aus einer Stichprobe von Gesprächen, die
-ein Monitor des Herstellers markiert hat. In den Herstellermessungen sinken die Raten.
-Null erreichen sie in keiner der gelesenen Messungen. Wie viele Täuschungen in der Arbeit
-von HUMAN vorkommen, lässt sich aus keiner davon hochrechnen.
+Studien. Die Systemkarten berichten getrennte Herstellervergleiche unter jeweils
+eigenen Bedingungen. Auf PersonQA lag die Halluzinationsrate von o3 über der von o1.
+Bei anderen Modellen und Aufgaben meldeten die Hersteller Rückgänge. Die Werte 4,8 %
+und 2,1 % sind Markierungen eines Überwachungsmodells in einer ausgewählten
+Gesprächsstichprobe. Aus diesen Ergebnissen lässt sich keine Täuschungsrate für die
+Arbeit von HUMAN ableiten.
 
 ## 5. Frage 4: Wie erkennt ein Mensch Bullshit, und wie verlässlich ist das Bauchgefühl?
 
@@ -268,8 +269,9 @@ niemand gemessen.
 3. Das Bauchgefühl ist ein Alarm, kein Messgerät. Es zeigt Reibung an, aber nicht, wo
    der Fehler liegt. HUMAN muss den Alarm in einen Handgriff übersetzen: einmal selbst an
    der Wirklichkeit nachsehen.
-4. Bessere Modelle lösen das Problem nicht für HUMAN. Die Raten sinken. Gleichzeitig
-   wächst das Vertrauen, und die Fehler werden seltener, schwerer zu finden und teurer.
+4. Bessere Modelle lösen das Problem nicht für HUMAN. Die Hersteller melden bei vielen
+   Modellen und Aufgaben Rückgänge, nicht bei allen (Abschnitt 4). Gleichzeitig wächst
+   das Vertrauen, und die Fehler werden seltener, schwerer zu finden und teurer.
    Parasuraman und Manzey zeigen, dass Aufmerksamkeit der Kern des Problems ist. Dass
    seltenere Fehler sie weiter senken, belege ich nicht. Es ist eine Vermutung.
 5. Ein "kleiner" HUMAN ist nicht schlechter gestellt als ein Fachmann, vermutlich nur

@@ -7,7 +7,7 @@ und den Schaden klein zu halten, auch ohne Fachwissen.
 Bullshit heisst hier, nach Frankfurt: eine Aussage, die überzeugt klingt, aber nicht auf
 einer Prüfung der verfügbaren Wahrheit beruht. Ob sie zufällig stimmt, spielt keine Rolle.
 
-Status: Entwurf nach zwei Fremdprüfungen. Stand 03.12.2026.
+Status: Entwurf nach drei Fremdprüfungen. Stand 03.12.2026.
 
 ## Inhalt
 
@@ -26,8 +26,8 @@ Abschnitte 2 bis 5 und 8.
 ## Wie es entstand
 
 Ein Sprachmodell von Anthropic (`claude-opus-5-5`) hat das Konzept gebaut. Ein Modell von
-OpenAI (`gpt-6.2-sol`) hat es zweimal geprüft, ohne Schonung für einen der beiden
-Anbieter. Die bauende Instanz hat die Befunde beider Runden eingearbeitet.
+OpenAI (`gpt-6.2-sol`) hat es dreimal geprüft, ohne Schonung für einen der beiden
+Anbieter. Die bauende Instanz hat die Befunde aller drei Runden eingearbeitet.
 
 Grundlage sind Studien, Herstellerberichte, öffentliche Community-Berichte und eigene
 Fälle aus der Arbeit eines einzelnen Menschen mit Claude und ChatGPT.

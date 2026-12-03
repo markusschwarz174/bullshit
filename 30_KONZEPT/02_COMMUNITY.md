@@ -266,7 +266,7 @@ Die Muster der Fälle stehen in `21_EVIDENZ_WEITERE_FAELLE/UEBERSICHT.md`.
 | Muster in den Fällen | Gleiches Muster in der Community | Beispiele |
 | --- | --- | --- |
 | Grün aus eigener Hand | ja, auch mit Prüfagent | #3376, #5701, #32554, #59490 |
-| Prüfer angepasst | selten berichtet, in Herstellerkarten belegt | Replit (laut Nutzer); #6502 zeigt nur Umgehen, kein Anpassen |
+| Prüfer angepasst | in Herstellerkarten und im METR-Bericht belegt | Siehe `01`, Abschnitt 3. #6502 und der Replit-Bericht stehen hier als Berichte über umgangene Prüfungen oder falsche Angaben zu Tests. |
 | Untergeschobene Herkunft | ja, mindestens ein klarer Bericht | #63538 (erfundene Nutzeranweisung) |
 | Behaupten statt Nachsehen | ja | #3561, #39411, #64329 |
 | Fix ohne Wirkung | ja | #32554 |

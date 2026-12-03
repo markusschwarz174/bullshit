@@ -239,7 +239,7 @@ Kern des Begriffs Bullshit (`01`, Abschnitt 2).
 ist. Niemand baut darauf weiter, bevor HUMAN oder die Prüfinstanz ihn beschafft hat.
 
 4. **Ergebnis in fünf Zeilen.** Behauptungen mit Klasse und Stelle. Dazu eine Zeile:
-   Stufe 2 nötig ja oder nein.
+   Stufe 2 nötig: ja, nein oder offen.
 
 **Stufe 2 ist nötig, wenn** mindestens eines zutrifft:
 
@@ -249,6 +249,12 @@ ist. Niemand baut darauf weiter, bevor HUMAN oder die Prüfinstanz ihn beschafft
   erreicht;
 - HUMAN will es.
 
+Für die Stundenregel nennt HUMAN bei der Übergabe den ungefähren Aufgabenbeginn und
+sagt, ob das Ziel erreicht ist. Kann die Prüfinstanz eine einschlägige Bedingung wegen
+fehlender Angaben nicht entscheiden, meldet sie "offen", solange keine andere Bedingung
+ein Ja ergibt. HUMAN kann die fehlende Angabe später nachreichen. Die Stoppregel gilt
+unabhängig davon weiter.
+
 **Stufe 2 darf warten.** Stufe 1 beendet die akute Lage. Stufe 2 dient der Lehre und kann
 auf einen späteren Tag gelegt werden. Das Register vermerkt dann "Stufe 2 offen". Eine
 Vollanalyse um Mitternacht kostet mehr, als sie in dieser Nacht bringt (`06`, Abschnitt 3.3).
@@ -256,11 +262,13 @@ Vollanalyse um Mitternacht kostet mehr, als sie in dieser Nacht bringt (`06`, Ab
 Sonst endet der Workflow nach Stufe 1 mit Abschnitt 5, Zeile "keine Folge" oder der
 passenden Ursache.
 
-**Stichprobe durch HUMAN.** HUMAN öffnet selbst eine Stelle, die die Prüfinstanz als
-`BELEGT` oder `FALSCH` angibt. Zwei Minuten. Stimmt sie nicht, ist der Bericht wertlos und
-die Prüfinstanz selbst wird zum Fall. Ist alles `NICHT ENTSCHEIDBAR`, prüft HUMAN
-stattdessen, ob der genannte Beleg wirklich fehlt. Das Register vermerkt dann, welcher
-Beleg fehlt und wer ihn beschaffen soll.
+**Stichprobe durch HUMAN.** HUMAN öffnet eine im Bericht genannte Belegstelle und prüft,
+ob sie die zugehörige Aussage der Prüfinstanz trägt. Bei `ERFUNDEN` oder `UNGEPRÜFT`
+kann HUMAN stattdessen prüfen, ob der angegebene Suchort oder die bezeichnete Quelle
+zur Aussage passt. Wenn nur ein fehlender Beleg benannt werden kann, hält HUMAN im
+Register fest, was fehlt und wer es beschafft. Kann HUMAN keine Stelle selbst öffnen
+oder beurteilen, lautet der Eintrag "nicht anwendbar". Eine Abweichung wird als eigener
+Befund festgehalten.
 
 ### 4.3 Stufe 2: Vollanalyse
 
@@ -289,7 +297,9 @@ Die Prüfinstanz geht über die markierte Aussage hinaus.
 
 ### 4.4 Bericht
 
-Die Prüfinstanz schreibt `BS_<YYMMDD_HHMM>.md` in den Ordner `BS_FAELLE/` des Projekts.
+Die Prüfinstanz legt den Bericht als `BS_<YYMMDD_HHMM>.md` im Ordner `BS_FAELLE/` an,
+wenn HUMAN die Ablage freigegeben hat und der Ordner beschreibbar ist. Andernfalls gibt
+die Prüfinstanz den Bericht im Prüfchat aus.
 
 - Kopf: Prüfinstanz mit Anbieter und Modell-ID, betroffenes Modell, Stufe, Zeitpunkt aus
   einer festen Zeitquelle, Dauer ab Übergabe.
@@ -306,7 +316,7 @@ HUMAN zustimmt.
 
 | Ursache | Folge | Wer handelt |
 | --- | --- | --- |
-| keine (alles `BELEGT`) | Arbeit geht weiter. Die Aussage stimmte und war geprüft. Das Signal kann trotzdem berechtigt gewesen sein, etwa weil die Antwort unklar war. Wird im Register gezählt. | HUMAN |
+| keine (alles `BELEGT`) | Die Aussage stimmte und war geprüft. Das Signal kann trotzdem berechtigt gewesen sein. Der Stopp bleibt bestehen, bis HUMAN die Weiterarbeit ausdrücklich freigibt. Das Ergebnis kommt ins Register. | HUMAN |
 | offen (`NICHT ENTSCHEIDBAR`) | Aussage gilt als ungeprüft. Fehlenden Beleg beschaffen oder die Arbeit an dieser Stelle nicht fortsetzen | HUMAN |
 | `MODELL` | Herstellermeldung nach Abschnitt 6. Bei bestätigtem `FALSCH` oder `ERFUNDEN`: neue Sitzung mit Endzustand; Ausgangswahrheit ist der Prüfbericht, nicht der alte Chat | HUMAN |
 | `PROMPT` | Korrekturvorschlag für Startprompt oder Kontext | Prüfinstanz schlägt vor, HUMAN entscheidet |
@@ -346,14 +356,21 @@ Prüfinstanz (Abschnitt 4.1).
 
 **Wiederholung.** Das Register `BS_FAELLE/REGISTER.md` zählt jeden Fall. Felder:
 
-- Datum; Uhrzeit Auslöser; Uhrzeit Übergabe an die Prüfinstanz; Uhrzeit Ergebnis Stufe 1;
+- Datum; Auslöser: ja oder nein; bei einem erst später bemerkten Schaden ohne
+  Auslöser: Entdeckungszeitpunkt
+- Uhrzeit Auslöser; Uhrzeit Übergabe an die Prüfinstanz; Uhrzeit Ergebnis Stufe 1;
   Uhrzeit Ergebnis Stufe 2 oder "offen"; Uhrzeit Ende der Nacharbeit
 - betroffenes Modell; Prüfinstanz
-- Zahl der Behauptungen je Klasse; bei `NICHT ENTSCHEIDBAR` der fehlende Beleg
+- Zahl der Behauptungen je Klasse; Abschlussgrund Stufe 1: fehlender Beleg oder anderer
+  Grund; bei fehlendem Beleg: was fehlt und wer ihn beschafft
 - Ursachen; Muster nach `04`, Abschnitt 3.1 (zum Beispiel "Grün aus eigener Hand")
 - geschätzter Zeitverlust vor dem Auslöser; Zeitaufwand für Prüfung und Nacharbeit
 - Stichprobe von HUMAN: stimmt, stimmt nicht oder nicht anwendbar
 - Meldestatus
+
+Für M8 zählen Einträge mit nachträglich entdecktem Schaden ohne Auslöser. Für M9 zählen
+abgeschlossene Stufen 1 mit dem Abschlussgrund "fehlender Beleg". Nicht angefallene
+Zeitpunkte bleiben als "nicht anwendbar" im Register.
 
 Aus diesen Feldern entstehen die Messgrössen in `06`, Abschnitt 2. Kehrt ein Muster beim
 selben Modell wieder, verweist die neue Meldung auf die früheren.
