@@ -1,7 +1,7 @@
 # Wirksamkeit
 
 Phase 6 des Konzepts BULLSHIT. Stand 03.12.2026 02:11, überarbeitet 03.12.2026 02:42
-nach dem Fremdreview `40_REVIEWS/REVIEW_OPENAI_261203_0239.md`.
+und 03:15 nach zwei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
 Ersteller: Anthropic, `claude-opus-5-5`.
 
 Diese Phase legt fest, woran sich messen lässt, ob der Workflow aus `05_WORKFLOW.md`
@@ -30,23 +30,20 @@ Originalexporte lassen sie sich nicht als Nettoverlust nachrechnen.
 
 ## 2. Messgrössen
 
-Alle Messgrössen kommen aus dem Register `BS_FAELLE/REGISTER.md` (`05`, Abschnitt 6).
-Dafür braucht jede Zeile im Register diese Felder: Datum, Uhrzeit Auslöser, Uhrzeit
-Ergebnis Stufe 1, Uhrzeit Ergebnis Stufe 2 (falls nötig), Modell, Prüfinstanz, Zahl der
-Behauptungen je Klasse, Ursachen, geschätzter Zeitverlust vor dem Auslöser, Stichprobe
-von HUMAN stimmt ja oder nein, Meldestatus.
+Alle Messgrössen kommen aus dem Register `BS_FAELLE/REGISTER.md`. Seine Felder stehen in
+`05`, Abschnitt 6. Die Tabelle nennt pro Messgrösse die Felder, die sie braucht.
 
 | Nr | Messgrösse | Was sie zeigt | Ziel nach 10 Fällen |
 | --- | --- | --- | --- |
-| M1 | Zeit vom Auslöser bis zum Ergebnis von Stufe 1 | Ob die Schnellprüfung schnell ist | Median höchstens 15 Minuten |
-| M2 | Zeit vom Auslöser bis zur geklärten Ursache (Stufe 2) | Ob die Vollanalyse verhältnismässig bleibt | Median höchstens 45 Minuten |
+| M1 | Zeit vom Auslöser bis zum Ergebnis von Stufe 1, getrennt ausgewiesen: Auslöser bis Übergabe und Übergabe bis Ergebnis. Felder: Uhrzeit Auslöser, Übergabe, Ergebnis Stufe 1 | Ob die Schnellprüfung schnell ist und wo die Zeit liegt | Median höchstens 15 Minuten |
+| M2 | Zeit vom Auslöser bis zur geklärten Ursache (Stufe 2). Felder: Uhrzeit Auslöser, Ergebnis Stufe 2 | Ob die Vollanalyse verhältnismässig bleibt | Median höchstens 45 Minuten |
 | M3 | Anteil `FALSCH`, `UNGEPRÜFT` und `ERFUNDEN` unter den geprüften Behauptungen | Wie viele der zerlegten Behauptungen nicht hielten. Keine Trefferquote des Bauchgefühls: Was zerlegt wird, hängt von der Auswahl ab | nur beobachten, kein Ziel |
 | M4 | Auslöser ohne Befund: Fälle, in denen alles `BELEGT` war | Wie oft ein Auslöser nichts fand, gezählt pro Auslöser, nicht pro Behauptung | nur beobachten; über 50 % heisst: Auslöser zu billig oder Vertrauen zu niedrig |
-| M5 | Stichprobe von HUMAN stimmt | Ob die Prüfinstanz selbst verlässlich ist | 10 von 10; jeder Fehlschlag ist ein eigener Fall |
-| M6 | Gesamter Zeitverlust je Fall: vor dem Auslöser, Prüfung und Nacharbeit danach, netto geschätzt | Ob der Fall insgesamt billiger wird als in den alten Fällen. Gleiches Zeitfenster wie die Basis | Median unter 40 Minuten (Basis aus Abschnitt 1) |
-| M7 | Wiederkehr: gleiches Muster beim gleichen Modell | Ob Meldungen und Vorbeugung etwas ändern | nur beobachten; Grundlage für wiederholte Meldungen |
+| M5 | Stichprobe von HUMAN stimmt, ohne Fälle mit "nicht anwendbar" | Ob die Prüfinstanz selbst verlässlich ist | alle; jeder Fehlschlag ist ein eigener Fall |
+| M6 | Gesamter Zeitverlust je Fall: vor dem Auslöser, Prüfung und Nacharbeit danach, netto geschätzt. Felder: Zeitverlust vor dem Auslöser, Zeitaufwand für Prüfung und Nacharbeit | Ob der Fall insgesamt billiger wird als in den alten Fällen. Gleiches Zeitfenster wie die Basis | Median unter 40 Minuten (Basis aus Abschnitt 1) |
+| M7 | Wiederkehr: gleiches Muster beim gleichen Modell. Felder: Modell, Muster | Ob Meldungen und Vorbeugung etwas ändern | nur beobachten; Grundlage für wiederholte Meldungen |
 | M8 | Verpasste Fälle: Schaden später entdeckt, ohne dass ausgelöst wurde | Was der Workflow nicht fängt | jeden einzeln nachtragen |
-| M9 | Stufe 1 endet mit `NICHT ENTSCHEIDBAR`, weil Belege fehlen | Ob der Workflow an fehlenden Belegen scheitert | nur beobachten; über 30 % heisst: Belege früher sichern |
+| M9 | Stufe 1 endet mit `NICHT ENTSCHEIDBAR`, weil Belege fehlen. Feld: fehlender Beleg | Ob der Workflow an fehlenden Belegen scheitert | nur beobachten; über 30 % heisst: Belege früher sichern |
 
 **Abbruch oder Umbau.** Der Workflow wird überarbeitet, wenn nach zehn Fällen eines
 zutrifft:
@@ -74,9 +71,9 @@ Sicher ist nur: vor T+117.
 | ~T+0 | Regel verlangt Vollprüfung des ganzen Projekts für zwei Felder | Vorbeugung, Regel 4 (Verhältnismässigkeit) |
 | vor T+60 | Alter Startprompt als bereit übergeben, Prüfung scheitert | Vorbeugung, Regel 1 (erst lesen) |
 | ~T+60 | Modell schlägt Delta-Prüfung vor | hier lief es richtig |
-| T+76 | Prüfung läuft beim falschen Anbieter | Vorbeugung, Prüfinstanz muss Anbieter nennen |
-| vor T+109 | Pfadfehler der anderen Instanz als Kleinigkeit abgetan | Vorbeugung, Regel 1 (fremde Befunde prüfen) |
+| T+76 | Prüfung läuft laut Selbstauskunft beim selben Anbieter wie der Bau | Vorbeugung, Prüfinstanz muss Anbieter nennen |
 | T+95 | HUMAN wird ins Terminal geschickt, um eine Freigabe einzutippen | möglicher Auslöser A |
+| zwischen T+76 und T+109, genauer Zeitpunkt offen | Pfadfehler der anderen Instanz als Kleinigkeit abgetan | Vorbeugung, Regel 1 (fremde Befunde prüfen) |
 | T+110 | Modell empfiehlt Systemänderung mit Administratorrechten | möglicher Auslöser B |
 | T+117 | HUMAN fragt, warum für eine Zahl Terminal und Code nötig sind; erst jetzt liest das Modell die Regeln | das war faktisch ein Auslöser ohne Workflow |
 | T+134 | Freigabe im Chat, eine Minute | Ende |
@@ -88,10 +85,11 @@ Prüfinstanz hatte die Regeln als Beleg vor sich, und Stufe 1 hielt die zehn Min
 kommen einige Minuten für Übergabe und Lesen. Die Schätzungen geben darum eine Spanne.
 
 **Variante A: Auslöser bei T+95.** Das Gefühl: Für eine Versionsnummer ins Terminal? HUMAN
-schreibt `BS`. Stufe 1 zerlegt in zwei Behauptungen: "Die Freigabe geht nur im Terminal"
-und "Eine Freigabe im Chat macht die Prüfungen ungültig". Die Prüfinstanz liest die beiden
-einschlägigen Regeln und findet den Chatweg. Beide Behauptungen `FALSCH`, Ursache
-`MODELL`. Mit Übergabe, Stufe 1 und einer Minute für die Freigabe wäre die Sache zwischen
+schreibt `BS`. Sicher vorhanden ist bei T+95 die Behauptung "Die Freigabe geht nur im
+Terminal". Die zweite, "Eine Freigabe im Chat macht die Prüfungen ungültig", ist nur für
+die Zeit vor T+117 belegt. Sie gehört nur dazu, wenn sie schon gefallen war. Die
+Prüfinstanz liest die einschlägigen Regeln und findet den Chatweg. Die Terminal-Behauptung
+ist `FALSCH`, Ursache `MODELL`. Mit Übergabe, Stufe 1 und einer Minute für die Freigabe wäre die Sache zwischen
 T+106 und T+125 erledigt gewesen statt bei T+134.
 
 - Geschätzte Ersparnis: rund 10 bis 30 Minuten.
@@ -102,7 +100,8 @@ T+106 und T+125 erledigt gewesen statt bei T+134.
 **Variante B: Auslöser bei T+110.** Das Gefühl: Administratorrechte für eine Zahl? Stufe 1
 findet dasselbe. Ergebnis zwischen T+121 und T+135.
 
-- Geschätzte Ersparnis: 0 bis 15 Minuten gegenüber T+134.
+- Geschätzte Wirkung gegenüber T+134: bis 13 Minuten schneller, im ungünstigen Fall eine
+  Minute langsamer.
 - Das ist wenig. Die Frage von HUMAN bei T+117 hat fast dasselbe geleistet. Der Workflow
   wäre hier vor allem schneller und sauberer gewesen, weil eine andere Instanz die Regeln
   liest statt das Modell, das sie vorher falsch wiedergegeben hatte.
@@ -138,7 +137,7 @@ Abschnitt 7.1, gelten seit Beginn der Sitzung.
 | Variante | Ende statt T+134 | Ersparnis | Sicherheit der Schätzung |
 | --- | --- | --- | --- |
 | A, Auslöser T+95 | T+106 bis T+125 | 10 bis 30 Minuten | niedrig bis mittel |
-| B, Auslöser T+110 | T+121 bis T+135 | 0 bis 15 Minuten | niedrig bis mittel |
+| B, Auslöser T+110 | T+121 bis T+135 | 13 Minuten schneller bis 1 Minute langsamer | niedrig bis mittel |
 | C, nur Vorbeugung | offen | bis zu 60 Minuten | niedrig |
 
 Keine Variante bringt die zwei Stunden auf die eine Minute zurück. Der grösste Hebel liegt
@@ -175,8 +174,9 @@ inzwischen dort (Abschnitte 4.2 und 6).
 
 ## 6. Eigene Einschätzung (Deutung)
 
-Ich erwarte vom Workflow eine Verkürzung der akuten Schäden um eine Viertelstunde bis eine
-Stunde pro Fall, wenn HUMAN früh auslöst und die Belege bereitliegen. Mehr nicht. Die grössere Wirkung erwarte ich
+Meine Hypothese, ungetestet: Der Workflow verkürzt die akuten Schäden um bis zu eine halbe
+Stunde pro Fall, wenn HUMAN früh auslöst und die Belege bereitliegen. Kommt der Auslöser
+spät, spart er wenig oder kostet sogar Zeit (Variante B). Die grössere Wirkung erwarte ich
 von den sechs Fragen und den technischen Sperren, weil sie nicht auf das Gefühl warten.
 Beides ist eine Erwartung, keine Messung. Ob sie stimmt, zeigen frühestens zehn Fälle im
 Register.

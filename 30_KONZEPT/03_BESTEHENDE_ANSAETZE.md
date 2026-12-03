@@ -1,7 +1,7 @@
 # Bestehende Ansätze
 
 Phase 3 des Konzepts BULLSHIT. Stand 03.12.2026 01:58, überarbeitet 03.12.2026 02:42
-nach dem Fremdreview `40_REVIEWS/REVIEW_OPENAI_261203_0239.md`.
+und 03:15 nach zwei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
 Ersteller: Anthropic, `claude-opus-5-5`.
 
 Die Frage dieser Phase lautet: Gibt es schon ein Konzept, eine Regel, ein Werkzeug oder
@@ -136,8 +136,9 @@ ChatGPT, hochgeladene Threads in Codex (die Issues nennen "Uploaded thread"),
 GitHub-Issues.
 
 Bewertung: Diese Wege sammeln Vorfälle (K5 teilweise), aber sie prüfen nichts. Die
-Datenbanken nehmen grosse, öffentliche Fälle auf. Zwei Stunden für eine Versionsnummer
-kommen dort nie an. Die Meldewege der Hersteller sind offen, aber es ist nicht sichtbar,
+Datenbanken nehmen, soweit ich sie gesehen habe, grosse, öffentliche Fälle auf. Die
+einzelnen Einträge habe ich nicht geöffnet. Zwei Stunden für eine Versionsnummer kommen
+dort vermutlich nicht an. Die Meldewege der Hersteller sind offen, aber es ist nicht sichtbar,
 was mit einer Meldung geschieht. Sechs der 21 in `02` gelesenen Issues
 tragen die Labels `autoclose` oder `stale`.
 

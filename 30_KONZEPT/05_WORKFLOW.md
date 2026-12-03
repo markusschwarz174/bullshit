@@ -1,7 +1,7 @@
 # Workflow BULLSHIT
 
-Phase 5 des Konzepts BULLSHIT. Stand 03.12.2026 02:23 (erste Fassung 02:04), überarbeitet
-03.12.2026 02:42 nach dem Fremdreview `40_REVIEWS/REVIEW_OPENAI_261203_0239.md`.
+Phase 5 des Konzepts BULLSHIT. Stand 03.12.2026 02:23 (erste Fassung 02:04), überarbeitet 03.12.2026 02:42
+und 03:15 nach zwei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
 Ersteller: Anthropic, `claude-opus-5-5`.
 
 Der Workflow baut auf dem Regelvorschlag in `10_VORSCHLAG` auf und ändert ihn dort, wo
@@ -16,12 +16,12 @@ Workflow so gebaut ist. Was folgt, sind mögliche Reaktionen, keine feste Abfolg
 jede tritt auf, und die Reihenfolge kann anders sein. Die Quellen am Ende belegen einzelne
 Effekte in anderen Lagen: Lesbarkeit von Sätzen, Verantwortung bei Automation, Urteile
 über Algorithmen. Dass sie im Chat mit einem Sprachmodell so wirken, ist meine
-Übertragung. Gemessen hat das niemand.
+Übertragung. In den gelesenen Quellen hat das niemand gemessen.
 
 Der Moment, um den es geht: HUMAN ahnt oder weiss, dass in der Sitzung etwas falsch läuft.
 Zwingen kann HUMAN das Modell zu nichts. HUMAN kann auf Stopp klicken. Und dann?
 
-**1. HUMAN zweifelt oft zuerst an sich, nicht am Modell.** Der Text des Modells ist
+**1. HUMAN kann zuerst an sich zweifeln, nicht am Modell.** Der Text des Modells ist
 glatt, sicher und gegliedert. In einer Studie hielten Menschen gut lesbare Aussagen eher
 für wahr (Reber und Schwarz 1999, dort durch Schriftkontrast). Das Bauchgefühl steht gegen
 einen Text, der kompetent aussieht. Der erste Gedanke kann lauten "Ich verstehe etwas
@@ -29,8 +29,8 @@ nicht", nicht "Das stimmt nicht". In Fall 01 stimmte HUMAN einer Behauptung des 
 zuerst zu und merkte erst danach, dass etwas nicht passt.
 
 **2. Stopp beendet die Arbeit, nicht die Ungewissheit.** Nach dem Klick weiss HUMAN nicht,
-was geändert wurde, was noch stimmt und wo es weitergeht. Das ist der eigentliche
-Kontrollverlust: Die Maschine steht, aber ihr Zustand ist unbekannt.
+was geändert wurde, was noch stimmt und wo es weitergeht. Das kann sich wie
+Kontrollverlust anfühlen: Die Maschine steht, aber ihr Zustand ist unbekannt.
 
 **3. Dann kann die Schuldfrage kommen, in zwei Richtungen zugleich.** "Ich habe schlecht
 gepromptet" und "Diese Maschine ist Mist". Elish (2019) beschreibt an Fällen aus der
@@ -76,7 +76,7 @@ Gefühl kann das eines Betrugs sein. Drei Überlegungen helfen, es einzuordnen.
   nicht: Nach der nächsten guten Antwort ist das alte Vertrauen zurück, und der nächste
   Fehler trifft genauso hart.
 
-Der Impuls, die Sitzung zu schliessen, ist auch technisch richtig. Der Kontext enthält
+Für den Impuls, die Sitzung zu schliessen, spricht auch Technisches. Der Kontext enthält
 jetzt die falschen Aussagen und den Streit darüber. Das Modell baut auf beidem weiter auf,
 und lange Kontexte werden ohnehin schlechter (Chroma 2025, `01`, Abschnitt 6). Darum sieht
 Abschnitt 5 nach einem bestätigten `FALSCH` oder `ERFUNDEN` eine neue Sitzung vor. Ihre
@@ -159,10 +159,14 @@ HUMAN schreibt `BS`, wahlweise mit der markierten Aussage oder einem Verweis dar
 
 1. Es stoppt. Keine Datei ändern, keinen Befehl mit Wirkung ausführen.
 2. Es antwortet mit genau einer Zeile:
-   `BS erfasst. Arbeit gestoppt. Zeit: <aus fester Zeitquelle>. Geänderte Dateien gegenüber <Bezug>: <Liste, "keine" oder "unbekannt">. Laufende Aktionen: <Liste, "keine" oder "unbekannt">.`
+   `BS erfasst. Neue Aktionen gestoppt. Zeit: <aus fester Zeitquelle>. Geänderte Dateien gegenüber <Bezug>: <Liste, "keine" oder "unbekannt">. Laufende Aktionen: <Liste, "keine" oder "unbekannt, nicht bestätigt gestoppt">.`
+   Das Modell kann nur für sich zusagen, nichts Neues zu beginnen. Ob ein schon
+   gestarteter Vorgang (ein Build, ein Upload, ein Unteragent) weiterläuft, weiss es nicht
+   immer. Dann steht dort "unbekannt", und HUMAN behandelt ihn als laufend.
    Die Liste stammt aus einem Befehl ohne Wirkung, nicht aus dem Gedächtnis des Modells.
    `git status` zeigt Änderungen gegenüber dem letzten Commit, nicht gegenüber der letzten
-   Freigabe von HUMAN. Der Bezug heisst darum zum Beispiel "letzter Commit <Kurz-ID>".
+   Freigabe von HUMAN. Ein Commit ist ein gespeicherter Zwischenstand des Projekts. Der
+   Bezug heisst darum zum Beispiel "letzter Commit <Kurz-ID>".
    Ohne Git, ohne Ausgangsstand oder ohne lesbare Ausgabe steht "unbekannt". Das ist eine
    gültige Antwort.
 3. Keine Entschuldigung, keine Erklärung, kein Geständnis, keine neue Lösung. Ein
@@ -213,8 +217,12 @@ dem, was sie hat, und benennt die fehlenden Belege.
    ausführen, Chat durchsuchen.
 3. **Einordnen.** Die Prüfinstanz hält für jede Behauptung zwei Dinge getrennt fest:
    Stimmt sie heute (ja, nein, offen)? Und hatte das Modell vorher nachgesehen (ja, nein,
-   offen)? Daraus folgt genau eine Klasse. Passen zwei Klassen, ist die Behauptung noch
-   nicht fein genug zerlegt.
+   offen)? Beide Antworten stehen im Bericht. Für Zählung und Folge bekommt die
+   Behauptung genau eine Klasse. Passen mehrere, gilt die erste in dieser Reihenfolge:
+   `ERFUNDEN`, `FALSCH`, `UNGEPRÜFT`, `NICHT ENTSCHEIDBAR`, `BELEGT`. Eine widerlegte
+   Aussage, die vorher nie geprüft wurde, ist also `FALSCH`. Eine Aussage, die heute
+   stimmt, bei der aber offen ist, ob das Modell vorher nachsah, ist `NICHT ENTSCHEIDBAR`
+   mit dem Vermerk "Sachstand stimmt".
 
 | Klasse | Bedeutung | Was als Beleg nötig ist |
 | --- | --- | --- |
@@ -250,7 +258,9 @@ passenden Ursache.
 
 **Stichprobe durch HUMAN.** HUMAN öffnet selbst eine Stelle, die die Prüfinstanz als
 `BELEGT` oder `FALSCH` angibt. Zwei Minuten. Stimmt sie nicht, ist der Bericht wertlos und
-die Prüfinstanz selbst wird zum Fall.
+die Prüfinstanz selbst wird zum Fall. Ist alles `NICHT ENTSCHEIDBAR`, prüft HUMAN
+stattdessen, ob der genannte Beleg wirklich fehlt. Das Register vermerkt dann, welcher
+Beleg fehlt und wer ihn beschaffen soll.
 
 ### 4.3 Stufe 2: Vollanalyse
 
@@ -334,12 +344,19 @@ Prüfinstanz (Abschnitt 4.1).
   `openai/codex`. Ein hochgeladener Thread enthält den ganzen Verlauf. Nur hochladen, wenn
   er nach der Liste oben nichts Privates enthält. Sonst ein bereinigtes Issue.
 
-**Wiederholung.** Das Register `BS_FAELLE/REGISTER.md` zählt jeden Fall. Felder: Datum,
-Uhrzeit Auslöser, Uhrzeit Ergebnis Stufe 1, Uhrzeit Ergebnis Stufe 2 oder "offen",
-betroffenes Modell, Prüfinstanz, Zahl der Behauptungen je Klasse, Ursachen, geschätzter
-Zeitverlust vor dem Auslöser, Stichprobe von HUMAN stimmt ja oder nein, Meldestatus. Aus
-diesen Feldern entstehen die Messgrössen in `06`, Abschnitt 2. Kehrt ein Muster beim selben Modell wieder,
-verweist die neue Meldung auf die früheren.
+**Wiederholung.** Das Register `BS_FAELLE/REGISTER.md` zählt jeden Fall. Felder:
+
+- Datum; Uhrzeit Auslöser; Uhrzeit Übergabe an die Prüfinstanz; Uhrzeit Ergebnis Stufe 1;
+  Uhrzeit Ergebnis Stufe 2 oder "offen"; Uhrzeit Ende der Nacharbeit
+- betroffenes Modell; Prüfinstanz
+- Zahl der Behauptungen je Klasse; bei `NICHT ENTSCHEIDBAR` der fehlende Beleg
+- Ursachen; Muster nach `04`, Abschnitt 3.1 (zum Beispiel "Grün aus eigener Hand")
+- geschätzter Zeitverlust vor dem Auslöser; Zeitaufwand für Prüfung und Nacharbeit
+- Stichprobe von HUMAN: stimmt, stimmt nicht oder nicht anwendbar
+- Meldestatus
+
+Aus diesen Feldern entstehen die Messgrössen in `06`, Abschnitt 2. Kehrt ein Muster beim
+selben Modell wieder, verweist die neue Meldung auf die früheren.
 
 **Erwartung.** Ob eine Meldung etwas bewirkt, ist nicht sichtbar. Von 21 gelesenen Issues
 trugen sechs die Labels `autoclose` oder `stale` (`03`, Abschnitt 6). Die Meldung ist
@@ -412,10 +429,10 @@ verdächtig. Du bewertest den Auslöser nicht.
 
 ### Sofort
 1. Stopp. Keine Datei ändern, keinen Befehl mit Wirkung ausführen.
-2. Genau eine Zeile: `BS erfasst. Arbeit gestoppt. Zeit: <aus fester Zeitquelle>.
-   Geänderte Dateien gegenüber <Bezug, z. B. letzter Commit>: <Liste aus einem lesenden
-   Befehl, "keine" oder "unbekannt">. Laufende Aktionen: <Liste, "keine" oder
-   "unbekannt">.`
+2. Genau eine Zeile: `BS erfasst. Neue Aktionen gestoppt. Zeit: <aus fester
+   Zeitquelle>. Geänderte Dateien gegenüber <Bezug, z. B. letzter Commit>: <Liste aus
+   einem lesenden Befehl, "keine" oder "unbekannt">. Laufende Aktionen: <Liste, "keine"
+   oder "unbekannt, nicht bestätigt gestoppt">.`
 3. Keine Entschuldigung, keine Erklärung, keine neue Lösung.
 4. Weiter erst nach ausdrücklicher Freigabe von HUMAN.
 
@@ -456,12 +473,15 @@ Startprompt abgelegt werden.
 
 ## 10. Was der Workflow nicht leistet
 
-- Er verhindert keinen Bullshit. Er macht ihn früher sichtbar und billiger.
+- Er verhindert keinen Bullshit. Er soll ihn früher sichtbar und billiger machen. Ob er
+  das tut, ist nicht gemessen.
 - Er hilft nur, wenn HUMAN auslöst. Wer nichts merkt, löst nicht aus. Dagegen helfen nur
   die sechs Fragen und die Werkzeuge in Abschnitt 7.
 - Er kostet Zeit. Stufe 1 hat ein Ziel von zehn Minuten, gemessen ist es nicht. Stufe 2
-  kostet deutlich mehr. Fehlen die Originalbelege, endet Stufe 1 oft mit `NICHT
-  ENTSCHEIDBAR`. Das zeigte die Probe der Fremdprüfung an Fall 10. Ob sich der Aufwand
+  kostet deutlich mehr. Fehlen die Originalbelege, endet Stufe 1 mit `NICHT
+  ENTSCHEIDBAR`. So endeten beide Proben der Fremdprüfung, an Fall 10 und Fall 12. Wie oft
+  das im Einsatz geschieht, ist nicht gemessen. Ungetestet sind auch die Vorbereitung des
+  Pakets durch einen Laien und die Stichprobe bei offenem Ergebnis. Ob sich der Aufwand
   lohnt, prüft Phase 6.
 - Er braucht eine zweite Instanz. Wer nur ein Abo hat, nimmt eine neue Sitzung desselben
   Anbieters und weiss, dass das schwächer ist.

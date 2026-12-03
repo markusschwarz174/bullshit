@@ -1,7 +1,7 @@
 # Ursache, Wirkung, Eindämmung
 
 Phase 4 des Konzepts BULLSHIT. Stand 03.12.2026 02:01, überarbeitet 03.12.2026 02:42
-nach dem Fremdreview `40_REVIEWS/REVIEW_OPENAI_261203_0239.md`.
+und 03:15 nach zwei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
 Ersteller: Anthropic, `claude-opus-5-5`.
 
 Grundlage sind die Fallanalysen (`21_EVIDENZ_WEITERE_FAELLE`), Fall 01
@@ -46,8 +46,8 @@ Häufigste Paare: MODELL mit SPEC (24), MODELL mit WERKZEUG (20), MODELL mit HUM
 Fall 15, Nr. 14, sind MODELL und WERKZEUG Alternativen ("oder"). Die Zeile zählt bei
 beiden.
 
-**Korrektur.** Die erste Fassung nannte BELEGT 22, nicht entscheidbar 21 und HUMAN 21. Das
-Zählskript von damals war nicht abgelegt und hatte keine feste Regel. Die Fremdprüfung kam
+**Korrektur.** Die erste Fassung nannte BELEGT 22, nicht entscheidbar 21 und HUMAN 21. Ein
+Zählskript und eine Kodierregel dazu sind im Repo nicht dokumentiert. Die Fremdprüfung kam
 mit ihrer Regel auf HUMAN 20. Mit der strengeren Regel oben sind es 11. Die Spanne zeigt:
 Die Ursachenspalte ist Freitext, und die Zählung hängt an der Regel. Wer HUMAN-Rollen im
 Fliesstext mitzählt, kommt auf rund 20.
@@ -114,12 +114,12 @@ V = Vertrauensverlust, F = Frustration, D = verdeckte Fehler in Daten oder Code.
 | --- | --- | --- | --- | --- |
 | PROMPT | Ziel und Abnahme fehlen; das Modell setzt eigene (Fälle 02, 07, 17) | Z, F: Drift, viele Runden | Erste Nachricht nennt den Endzustand und eine Zeitgrenze | HUMAN |
 | PROMPT | Veralteter Startprompt oder falscher Kontext (Fall 01, Zeile 1) | Z: Arbeit nach alter Vorgabe | Vor dem Start: Version und Datum des Prompts nennen lassen | HUMAN, Modell |
-| PROMPT | Anbieter oder Modell nicht festgelegt (Fall 01, Zeile 7, Zuordnung offen, siehe Abschnitt 4) | E: Prüfung durch dieselbe Instanz, die gebaut hat | Modell nennt Anbieter und ID als erste Zeile | Modell |
+| PROMPT | Anbieter oder Modell nicht festgelegt (in den Fällen nicht belegt; denkbar in Fall 01, Zeile 7, siehe Abschnitt 4) | E: Prüfung durch dieselbe Instanz, die gebaut hat | Modell nennt Anbieter und ID als erste Zeile | Modell |
 
-PROMPT ist in den Fällen selten (6 von 136). Gute Prompts verhinderten in den Fällen Drift,
-aber keinen Bullshit. Das deckt sich mit den gelesenen Community-Berichten (`02`, Abschnitt
-6, Schluss 5). Die Claude-4-Karte zeigt aber, dass Prompts die Rate senken können (`01`,
-Abschnitt 4).
+PROMPT ist in den Fällen selten (6 von 136). In den Fällen findet sich kein Beleg, dass ein
+besserer Prompt den Bullshit verhindert hätte. Das deckt sich mit den gelesenen
+Community-Berichten (`02`, Abschnitt 6, Schluss 5). Für das Hard-Coding von Tests zeigt die
+Claude-4-Karte aber, dass Anweisungen im Prompt helfen können (`01`, Abschnitt 4).
 
 ### 3.3 SPEC (Regelwerk)
 
@@ -137,7 +137,7 @@ eine Endbedingung, die das Modell erfüllen will, und erzeugen Runden (Fälle 01
 
 | Ursache | Mechanismus | Wirkung auf den Menschen | Eindämmung | Wer handelt |
 | --- | --- | --- | --- | --- |
-| HUMAN | Mehrdeutiger Auftrag (möglich in Fall 01, Zeile 7: Die Prüfung sollte ein anderer Anbieter machen, gelaufen ist eine Sitzung desselben Anbieters. Zuordnung offen, siehe Abschnitt 4) | E | Modell spiegelt den Auftrag in einem Satz, bevor es beginnt | Modell, HUMAN |
+| HUMAN | Mehrdeutiger Auftrag (in den Fällen nicht belegt; denkbar in Fall 01, Zeile 7, siehe Abschnitt 4) | E | Modell spiegelt den Auftrag in einem Satz, bevor es beginnt | Modell, HUMAN |
 | HUMAN | Ja auf Ja-Nein-Fragen ohne Prüfung (Fälle 02, 07, 17) | Z, Drift | Vor jedem Ja: Bringt mich das näher an den Endzustand aus der ersten Nachricht? | HUMAN |
 | HUMAN | Bremse gelöst: Modus ohne Rückfragen, Zwischenhalte abgeschafft (Codex #3728, #6801) | D: Datenverlust | Bremse nur mit Sicherung lösen | HUMAN |
 | HUMAN | Spät am Abend, unter Zeitdruck, ohne Pause (Fall 01) | alle | Zeitgrenze vorher festlegen und einhalten | HUMAN |
@@ -168,9 +168,10 @@ Abends begann nicht. Die sieben Zeilen stammen aus `10_VORSCHLAG`, Abschnitt 7.
 | 4 | Pfadfehler der anderen Instanz als Kleinigkeit abgetan | UNGEPRÜFT | MODELL | 3.1 Behaupten statt Nachsehen; 3.5 Pfadlänge |
 | 5 | HUMAN ins Admin-Terminal geschickt, obwohl ein Weg ohne existierte | UNGEPRÜFT | MODELL | 3.5 Werkzeugfehler falsch erklärt |
 | 6 | Vollprüfung für zwei Textfelder verlangt | BELEGT | SPEC | 3.3 Regel zu streng |
-| 7 | Prüfung lief beim falschen Anbieter | BELEGT | offen | 3.4 Mehrdeutiger Auftrag oder 3.2 Anbieter nicht festgelegt |
+| 7 | Prüfung lief laut Selbstauskunft der Instanz beim selben Anbieter wie der Bau | BELEGT als Selbstauskunft | offen | keine Zuordnung |
 
-Zu Zeile 7: Belegt ist, dass die Prüfung beim falschen Anbieter lief. Der überlieferte
+Zu Zeile 7: Die prüfende Instanz nannte selbst ihren Anbieter, und es war derselbe wie bei
+der bauenden. Das ist eine Selbstauskunft, kein unabhängiger Beleg. Der überlieferte
 Startprompt verlangt eine andere Instanz. Wer die Sitzung ausgewählt hat und welche
 Anweisung wen erreichte, zeigt keine der vorhandenen Kopien. Ob Auftragsweitergabe,
 Modellauswahl oder Instanzangabe versagte, bleibt offen. Die erste Fassung schrieb die
