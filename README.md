@@ -1,5 +1,7 @@
 # BULLSHIT
 
+[English version below](#english). Die Konzeptdokumente sind auf Deutsch.
+
 Ein Konzept, das Menschen vor selbstsicheren, ungeprüften Aussagen grosser Sprachmodelle
 schützt. Verhindern lässt sich solcher Bullshit nicht. Ziel ist, ihn früher zu erkennen
 und den Schaden klein zu halten, auch ohne Fachwissen.
@@ -59,3 +61,67 @@ Dokumenten verlinkt.
 ## Lizenz
 
 CC BY 4.0, siehe `LICENSE`.
+
+## English
+
+A concept that protects people from confident, unchecked statements made by large
+language models. You cannot prevent this kind of bullshit. The goal is to spot it earlier
+and keep the damage small, without expert knowledge.
+
+Bullshit here follows Frankfurt: a statement that sounds convincing but does not rest on a
+check of the available truth. Whether it happens to be true does not matter.
+
+Status: draft after three external reviews. As of 3 December 2026.
+
+The concept documents are in German. This section summarizes what they contain.
+
+### Contents
+
+| File | Content |
+|---|---|
+| `30_KONZEPT/01_FORSCHUNGSSTAND.md` | Research and vendor reports: the term, training incentives, stronger models, gut feeling |
+| `30_KONZEPT/02_COMMUNITY.md` | What users report in issue trackers, on Hacker News and in the press |
+| `30_KONZEPT/03_BESTEHENDE_ANSAETZE.md` | Fact checking, hooks, standards, reporting channels, measured against six criteria |
+| `30_KONZEPT/04_URSACHE_WIRKUNG_EINDAEMMUNG.md` | Causes, amplifiers and containment, counted across eleven cases |
+| `30_KONZEPT/05_WORKFLOW.md` | The workflow: trigger `BS`, stop, quick check, consequences, a text block for `CLAUDE.md` or `AGENTS.md` |
+| `30_KONZEPT/06_WIRKSAMKEIT.md` | Metrics and a thought experiment on one case |
+
+If you only need the workflow, read [`30_KONZEPT/05_WORKFLOW.md`](30_KONZEPT/05_WORKFLOW.md),
+sections 2 to 5 and 8.
+
+### The workflow in short
+
+1. The human types `BS` when a statement feels off. No reason needed.
+2. The model stops starting new actions and reports what it changed and what may still
+   be running.
+3. Another instance, ideally from another vendor, checks the statement against a small
+   package of evidence. Each claim gets one class: `BELEGT` (checked and true), `FALSCH`
+   (false), `UNGEPRÜFT` (stated without a check), `ERFUNDEN` (made up) or
+   `NICHT ENTSCHEIDBAR` (cannot be decided with the evidence at hand).
+4. The human opens one cited source and checks it. Work continues only after the human
+   says so.
+
+### How it was made
+
+A language model from Anthropic (`claude-opus-5-5`) built the concept. A model from OpenAI
+(`gpt-6.2-sol`) reviewed it three times, without sparing either vendor. The building model
+worked in the findings of all three rounds.
+
+It draws on studies, vendor reports, public community reports and cases from one person's
+work with Claude and ChatGPT.
+
+### What is not here
+
+The documents refer to folders that are not published: `SUMMARY.md`, `10_VORSCHLAG/`,
+`20_EVIDENZ_FALL_01/`, `21_EVIDENZ_WEITERE_FAELLE/`, `40_REVIEWS/` and `90_WERKZEUGE/`.
+They hold the case analyses, the review reports and the counting script. The cases come
+from private chats and stay private. The concept documents contain no chat content. Case
+contexts appear only in general form, such as "a private app" or "a rule set".
+
+So the statements listed in the German table above cannot be checked from outside. They
+are internal observations of one person, not a study. The sources from research, vendor
+reports and the community are public and linked in the documents.
+
+### License
+
+CC BY 4.0, see `LICENSE`.
