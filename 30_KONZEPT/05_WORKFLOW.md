@@ -1,8 +1,11 @@
 # Workflow BULLSHIT
 
-Phase 5 des Konzepts BULLSHIT. Stand 03.12.2026 02:23 (erste Fassung 02:04), überarbeitet 03.12.2026 02:42
-und 03:15 nach zwei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
-Ersteller: Anthropic, `claude-opus-5-5`.
+> **Entwurf V1.0 durch KI, basierend auf ersten Vorgaben durch HUMAN. Die HUMAN-Version
+> wird folgen.** Geschrieben von Anthropic `claude-opus-5-5`, geprüft von OpenAI
+> `gpt-6.2-sol`. HUMAN ist der Mensch hinter diesem Repo. Siehe [README](../README.md).
+
+Phase 5 des Konzepts BULLSHIT. Stand 03.12.2026 02:23 (erste Fassung 02:04), überarbeitet 03.12.2026 02:42,
+03:15 und 03:33 nach drei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
 
 Der Workflow baut auf dem Regelvorschlag in `10_VORSCHLAG` auf und ändert ihn dort, wo
 die Phasen 1 bis 4 es verlangen. Abschnitt 9 listet die Änderungen. Er braucht keine

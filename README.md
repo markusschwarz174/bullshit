@@ -2,6 +2,10 @@
 
 [English version below](#english). Die Konzeptdokumente sind auf Deutsch.
 
+> **Entwurf V1.0 durch KI, basierend auf ersten Vorgaben durch HUMAN. Meine HUMAN-Version
+> wird folgen.** Geschrieben hat den Text ein Sprachmodell (Anthropic, `claude-opus-5-5`),
+> geprüft ein zweites (OpenAI, `gpt-6.2-sol`). HUMAN bin ich, der Mensch hinter diesem Repo.
+
 Ein Konzept, das Menschen vor selbstsicheren, ungeprüften Aussagen grosser Sprachmodelle
 schützt. Verhindern lässt sich solcher Bullshit nicht. Ziel ist, ihn früher zu erkennen
 und den Schaden klein zu halten, auch ohne Fachwissen.
@@ -9,7 +13,7 @@ und den Schaden klein zu halten, auch ohne Fachwissen.
 Bullshit heisst hier, nach Frankfurt: eine Aussage, die überzeugt klingt, aber nicht auf
 einer Prüfung der verfügbaren Wahrheit beruht. Ob sie zufällig stimmt, spielt keine Rolle.
 
-Status: Entwurf nach drei Fremdprüfungen. Stand 03.12.2026.
+Status: Entwurf V1.0 durch KI, nach drei Fremdprüfungen. Stand 03.12.2026.
 
 ## Inhalt
 
@@ -64,6 +68,10 @@ CC BY 4.0, siehe `LICENSE`.
 
 ## English
 
+> **Draft V1.0 by AI, based on initial input from HUMAN. My HUMAN version will
+> follow.** A language model wrote this text (Anthropic, `claude-opus-5-5`) and a second
+> one reviewed it (OpenAI, `gpt-6.2-sol`). HUMAN is me, the person behind this repo.
+
 A concept that protects people from confident, unchecked statements made by large
 language models. You cannot prevent this kind of bullshit. The goal is to spot it earlier
 and keep the damage small, without expert knowledge.
@@ -71,7 +79,7 @@ and keep the damage small, without expert knowledge.
 Bullshit here follows Frankfurt: a statement that sounds convincing but does not rest on a
 check of the available truth. Whether it happens to be true does not matter.
 
-Status: draft after three external reviews. As of 3 December 2026.
+Status: draft V1.0 by AI, after three external reviews. As of 3 December 2026.
 
 The concept documents are in German. This section summarizes what they contain.
 

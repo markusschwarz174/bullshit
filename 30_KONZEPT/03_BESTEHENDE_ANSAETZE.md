@@ -1,8 +1,11 @@
 # Bestehende Ansätze
 
-Phase 3 des Konzepts BULLSHIT. Stand 03.12.2026 01:58, überarbeitet 03.12.2026 02:42
-und 03:15 nach zwei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
-Ersteller: Anthropic, `claude-opus-5-5`.
+> **Entwurf V1.0 durch KI, basierend auf ersten Vorgaben durch HUMAN. Die HUMAN-Version
+> wird folgen.** Geschrieben von Anthropic `claude-opus-5-5`, geprüft von OpenAI
+> `gpt-6.2-sol`. HUMAN ist der Mensch hinter diesem Repo. Siehe [README](../README.md).
+
+Phase 3 des Konzepts BULLSHIT. Stand 03.12.2026 01:58, überarbeitet 03.12.2026 02:42,
+03:15 und 03:33 nach drei Fremdprüfungen (`40_REVIEWS/`, nicht veröffentlicht).
 
 Die Frage dieser Phase lautet: Gibt es schon ein Konzept, eine Regel, ein Werkzeug oder
 einen Standard, der den Bedarf deckt? Wenn ja, nutzen statt neu bauen.
